@@ -1,0 +1,44 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Site Monitor - Surveillance</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="dashboard">
+        <header>
+            <h1>Site Monitor</h1>
+            <p>Tableau de bord de surveillance</p>
+        </header>
+
+        <section class="status-card">
+            <span class="status-dot"></span>
+            <div>
+                <h2 id="status">Surveillance inactive</h2>
+                <p id="lastCheck">Aucune vérification effectuée</p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h3>Adresse du site</h3>
+            <input type="url" id="siteUrl"
+                placeholder="https://monsite.com">
+            <button id="startBtn">Démarrer la surveillance</button>
+            <button id="stopBtn" class="secondary">Arrêter</button>
+        </section>
+
+        <section class="card">
+            <h3>Journal des événements</h3>
+            <div id="logs">
+                <p>Aucun événement enregistré.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

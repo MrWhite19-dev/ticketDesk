@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d20">
+  <title>Ticket Desk — Démonstration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <a class="brand" href="#" aria-label="Ticket Desk accueil">
+        <span class="brand-mark">T</span><span>Ticket<span class="brand-light">Desk</span></span>
+      </a>
+      <div class="side-label">ESPACE CLIENT</div>
+      <a class="nav-link active" href="#form-section"><span class="nav-icon">▦</span> Nouvelle demande</a>
+      <a class="nav-link" href="#how-it-works"><span class="nav-icon">ⓘ</span> Informations</a>
+      <div class="sidebar-bottom">
+        <span class="secure-dot"></span>
+        <div><strong>Mode démonstration</strong><small>Aucune connexion opérateur</small></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+        <div class="breadcrumb">Espace client <span>/</span> Nouvelle demande</div>
+        <div class="top-status"><span class="status-dot"></span> Démo locale</div>
+      </header>
+
+      <section class="intro">
+        <div class="eyebrow"><span></span> PORTAIL DE DÉMONSTRATION</div>
+        <h1>Nouvelle <span>demande</span></h1>
+        <p>Renseignez les informations non sensibles de votre ticket pour tester le parcours de confirmation.</p>
+      </section>
+
+      <section class="content-grid" id="form-section">
+        <div class="form-card">
+          <div class="card-heading">
+            <div><span class="step-label">ÉTAPE 01</span><h2>Informations du ticket</h2></div>
+            <div class="card-icon">▤</div>
+          </div>
+          <form id="ticketForm" novalidate>
+            <div class="field">
+              <label for="operator">Plateforme</label>
+              <select id="operator" name="operator" required>
+                <option value="Waly Transfert">Transcash</option>
+                <option value="Mony Transfert">PCS</option>
+                <option value="Mony Transfert">Neosurf</option>
+                <option vallue="Mony Transfert">applecard</option>
+                <option value="Autre">Autre</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="credited">Montant crédité</label>
+                <div class="input-wrap"><input id="credited" name="credited" type="number" min="0" step="0.01" placeholder="50" required><span>EUR</span></div>
+              </div>
+              <div class="field">
+                <label for="paid">Valeur payée</label>
+                <div class="input-wrap"><input id="paid" name="paid" type="number" min="0" step="0.01" placeholder="54" required><span>EUR</span></div>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reference">Référence du ticket de test <span class="optional">Non sensible</span></label>
+              <input id="reference" name="reference" type="text" maxlength="40" placeholder="Ex. DEMO-2026-001" autocomplete="off" required>
+              <small>N'entrez jamais un code de recharge, un PIN ou un code secret dans cette maquette.</small>
+            </div>
+            <div class="field">
+              <label for="currency">Devise</label>
+              <select id="currency" name="currency"><option value="EUR">EUR — Euro</option></select>
+            </div>
+            <label class="consent">
+              <input type="checkbox" id="consent" required>
+              <span>Je confirme que les informations saisies sont exactes et que je suis autorisé à effectuer cette opération.</span>
+            </label>
+            <button class="primary-button" type="submit">Continuer <span>→</span></button>
+            <p class="form-footnote">Prototype d'interface uniquement · aucune donnée n'est envoyée à un serveur.</p>
+          </form>
+        </div>
+
+        <aside class="info-panel" id="how-it-works">
+          <div class="info-symbol">✦</div>
+          <span class="step-label">PARCOURS DE TEST</span>
+          <h3>Une expérience simple et claire.</h3>
+          <p>Cette maquette permet de tester la saisie et les fenêtres de confirmation sans manipuler de codes de recharge.</p>
+          <div class="info-line"><span>01</span><div><strong>Compléter</strong><small>Renseigner les champs de démonstration.</small></div></div>
+          <div class="info-line"><span>02</span><div><strong>Confirmer</strong><small>Relire les informations avant validation.</small></div></div>
+          <div class="info-line"><span>03</span><div><strong>Afficher le résultat</strong><small>Le résultat précise que la vérification réelle n'a pas été faite.</small></div></div>
+          <div class="notice"><strong>À savoir</strong><p>Seule la plateforme émettrice peut confirmer officiellement son authenticité et son solde.</p></div>
+        </aside>
+      </section>
+      <footer>© 2026 TicketDesk · Prototype front-end · Vérification opérateur non disponible</footer>
+    </main>
+  </div>
+
+  <!-- Fenêtre 1 : confirmation des données saisies -->
+  <div class="modal-backdrop" id="confirmModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <button class="modal-close" data-close="confirmModal" aria-label="Fermer">×</button>
+      <div class="modal-symbol purple">?</div>
+      <span class="step-label">DERNIÈRE VÉRIFICATION</span>
+      <h2 id="confirmTitle">Confirmer les informations ?</h2>
+      <p class="modal-description">Vérifiez les données ci-dessous avant de poursuivre.</p>
+      <dl class="summary-list" id="summaryList"></dl>
+      <div class="modal-actions">
+        <button class="secondary-button" data-close="confirmModal">Modifier</button>
+        <button class="primary-button" id="confirmSubmit">Confirmer <span>→</span></button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Fenêtre 2 : résultat honnête de la démonstration -->
+  <div class="modal-backdrop" id="resultModal" aria-hidden="true">
+    <section class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+      <button class="modal-close" data-close="resultModal" aria-label="Fermer">×</button>
+      <div class="result-icon">✓</div>
+      <span class="step-label">DÉMONSTRATION TERMINÉE</span>
+      <h2 id="resultTitle">Demande validée</h2>
+      <div class="result-state">Authenticité non vérifiée</div>
+      <p class="modal-description">Cette maquette ne communique pas encore avec Waly Transfert ou Mony Transfert. La demande est validée dans l'interface, mais l'authenticité du ticket n'est pas vérifiée.</p>
+      <button class="primary-button full-button" id="finishButton">Terminer</button>
+    </section>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
