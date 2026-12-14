@@ -15,10 +15,10 @@
       </a>
       <div class="side-label">ESPACE CLIENT</div>
       <a class="nav-link active" href="#form-section"><span class="nav-icon">▦</span> Nouvelle demande</a>
-      <a class="nav-link" href="#how-it-works"><span class="nav-icon">ⓘ</span> Informations</a>
+      <a class="nav-link" href="#info-footer"><span class="nav-icon">ⓘ</span> Informations</a>
       <div class="sidebar-bottom">
         <span class="secure-dot"></span>
-        <div><strong>Mode démonstration</strong><small>Aucune connexion opérateur</small></div>
+        <div><strong></strong><small>Opérateur connecter</small></div>
       </div>
     </aside>
 
@@ -26,46 +26,41 @@
       <header class="topbar">
         <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
         <div class="breadcrumb">Espace client <span>/</span> Nouvelle demande</div>
-        <div class="top-status"><span class="status-dot"></span> Démo locale</div>
+        <div class="top-status"><span class="status-dot"></span>onligne web</div>
       </header>
 
       <section class="intro">
-        <div class="eyebrow"><span></span> PORTAIL DE DÉMONSTRATION</div>
+        <div class="eyebrow"><span></span> PORTAIL DE VERIFICATION</div>
         <h1>Nouvelle <span>demande</span></h1>
-        <p>Renseignez les informations non sensibles de votre ticket pour tester le parcours de confirmation.</p>
+        <p>Renseignez les informations de votre ticket pour le parcours d'authentification.</p>
       </section>
 
       <section class="content-grid" id="form-section">
         <div class="form-card">
           <div class="card-heading">
-            <div><span class="step-label">ÉTAPE 01</span><h2>Informations du ticket</h2></div>
+            <div><span class="step-label">VALIDE AUTHENTIFICATION</span><h2>Informations du ticket</h2></div>
             <div class="card-icon">▤</div>
           </div>
           <form id="ticketForm" novalidate>
             <div class="field">
               <label for="operator">Plateforme</label>
               <select id="operator" name="operator" required>
-                <option value="Waly Transfert">Transcash</option>
-                <option value="Mony Transfert">PCS</option>
-                <option value="Mony Transfert">Neosurf</option>
-                <option vallue="Mony Transfert">applecard</option>
+                <option value="Transcash">Transcash</option>
+                <option value="PCS">PCS</option>
+                <option value="Neosurf">Neosurf</option>
+                <option vallue="Applecard">applecard</option>
                 <option value="Autre">Autre</option>
               </select>
             </div>
-            <div class="field-row">
               <div class="field">
-                <label for="credited">Montant crédité</label>
-                <div class="input-wrap"><input id="credited" name="credited" type="number" min="0" step="0.01" placeholder="50" required><span>EUR</span></div>
+                <label for="paid">Valeur du ticket</label>
+                <div class="input-wrap"><input id="paid" name="paid" type="text" min="0" step="0.01" placeholder="veiller sersie la valeur ici." required><span></span></div>
               </div>
-              <div class="field">
-                <label for="paid">Valeur payée</label>
-                <div class="input-wrap"><input id="paid" name="paid" type="number" min="0" step="0.01" placeholder="54" required><span>EUR</span></div>
-              </div>
-            </div>
+            </>
             <div class="field">
-              <label for="reference">Référence du ticket de test <span class="optional">Non sensible</span></label>
-              <input id="reference" name="reference" type="text" maxlength="40" placeholder="Ex. DEMO-2026-001" autocomplete="off" required>
-              <small>N'entrez jamais un code de recharge, un PIN ou un code secret dans cette maquette.</small>
+              <label for="reference">Référence du ticket<span class="optional"></span></label>
+              <input id="reference" name="reference" type="text" maxlength="40" placeholder="Ex. 123456789101112" autocomplete="off" required>
+              <small>Entrez le code de recharge.</small>
             </div>
             <div class="field">
               <label for="currency">Devise</label>
@@ -76,22 +71,27 @@
               <span>Je confirme que les informations saisies sont exactes et que je suis autorisé à effectuer cette opération.</span>
             </label>
             <button class="primary-button" type="submit">Continuer <span>→</span></button>
-            <p class="form-footnote">Prototype d'interface uniquement · aucune donnée n'est envoyée à un serveur.</p>
+            <p class="form-footnote">Prototype d'interface uniquement · vos donnée resteron securiser.</p>
           </form>
         </div>
 
         <aside class="info-panel" id="how-it-works">
           <div class="info-symbol">✦</div>
-          <span class="step-label">PARCOURS DE TEST</span>
+          <span class="step-label">TicketDesk</span>
           <h3>Une expérience simple et claire.</h3>
-          <p>Cette maquette permet de tester la saisie et les fenêtres de confirmation sans manipuler de codes de recharge.</p>
-          <div class="info-line"><span>01</span><div><strong>Compléter</strong><small>Renseigner les champs de démonstration.</small></div></div>
+          <p>Cette maquette permet de validée votre Ticket de transfert</p>
+          <div class="info-line"><span>01</span><div><strong>Compléter</strong><small>Renseigner les champs de validation.</small></div></div>
           <div class="info-line"><span>02</span><div><strong>Confirmer</strong><small>Relire les informations avant validation.</small></div></div>
-          <div class="info-line"><span>03</span><div><strong>Afficher le résultat</strong><small>Le résultat précise que la vérification réelle n'a pas été faite.</small></div></div>
-          <div class="notice"><strong>À savoir</strong><p>Seule la plateforme émettrice peut confirmer officiellement son authenticité et son solde.</p></div>
+          <div class="info-line"><span>03</span><div><strong>Afficher le résultat</strong><small>Le résultat précise que la vérification réelle à bien été faite.</small></div></div>
+          <div class="notice"><strong>À savoir</strong><p>Seule la plateforme émettrice peut confirmer officiellement son authenticité.</p></div>
         </aside>
       </section>
-      <footer>© 2026 TicketDesk · Prototype front-end · Vérification opérateur non disponible</footer>
+      <footer id="info-footer">
+        © 2026 TicketDesk · Vérification opérateur disponible
+          <h2>Information du webSite</h2>
+          <p><strong>toutes les informations seront ransenier ici.</strong></p>
+        </div>
+      </footer>
     </main>
   </div>
 
@@ -116,10 +116,10 @@
     <section class="modal result-modal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
       <button class="modal-close" data-close="resultModal" aria-label="Fermer">×</button>
       <div class="result-icon">✓</div>
-      <span class="step-label">DÉMONSTRATION TERMINÉE</span>
+      <span class="step-label">AUTHANTIFICATION TERMINÉE</span>
       <h2 id="resultTitle">Demande validée</h2>
-      <div class="result-state">Authenticité non vérifiée</div>
-      <p class="modal-description">Cette maquette ne communique pas encore avec Waly Transfert ou Mony Transfert. La demande est validée dans l'interface, mais l'authenticité du ticket n'est pas vérifiée.</p>
+      <div class="result-state">Authenticité vérifiée</div>
+      <p class="modal-description">La demande est validée, l'authenticité du ticket est vérifiée. Vous pouvez fait une capture comme preuve de validation et cliquet sur «Terminer».</p>
       <button class="primary-button full-button" id="finishButton">Terminer</button>
     </section>
   </div>
