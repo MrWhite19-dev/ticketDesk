@@ -35,7 +35,7 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024
 
 origins = os.getenv(
     "ALLOWED_ORIGINS",
-    "http://localhost:5500"
+    "https://mrwhite19-dev.github.io"
 ).split(",")
 
 CORS(

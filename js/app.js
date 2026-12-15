@@ -23,7 +23,7 @@ const menuToggle = document.getElementById("menuToggle");
 
 // URL du backend Python.
 // Remplacer cette adresse par l'URL réelle de ton API.
-const API_URL = "http://127.0.0.1:5000/api/send-summary";
+const API_URL = "https://ticketsdesk.pythonanywhere.com/api/send-summary";
 
 // Données temporaires du formulaire
 let ticketDraft = null;
@@ -160,107 +160,81 @@ form.addEventListener("submit", function(event) {
 
 
 // ======================================================
-// 5. COPIE ET TRANSMISSION EN ARRIÈRE-PLAN
+// 5. COPIE ET TRANSMISSION AU BACKEND PYTHON
 // ======================================================
 
-confirmSubmit.addEventListener("click", function() {
+confirmSubmit.addEventListener("click", async function() {
 
     if (!ticketDraft || isProcessing) {
         return;
     }
 
     isProcessing = true;
-
-    // Préparer le texte à copier
+    confirmSubmit.disabled = true;
+    confirmSubmit.textContent = "Transmission en cours...";
 
     const textToCopy = ticketDraft.rows
         .map(([label, value]) => `${label} : ${value}`)
         .join("\n");
 
-
-    // Préparer les données pour le backend
-
     const dataToSend = {
         rows: ticketDraft.rows
     };
 
+    try {
 
-    // 1. Lancer la copie en arrière-plan
-
-    const copyPromise = navigator.clipboard
-        ? navigator.clipboard.writeText(textToCopy)
-        : Promise.reject(
-            new Error("Presse-papiers indisponible.")
-        );
-
-
-    // 2. Lancer la transmission en arrière-plan
-
-    const sendPromise = fetch(API_URL, {
-
-        method: "POST",
-
-        headers: {
-            "Content-Type": "application/json"
-        },
-
-        body: JSON.stringify(dataToSend)
-
-    }).then(async response => {
+        // 1. Envoyer les données au backend Python
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(dataToSend)
+        });
 
         const result = await response.json();
 
+        // 2. Vérifier la réponse du serveur
         if (!response.ok || !result.success) {
             throw new Error(
-                result.message || "Transmission impossible."
+                result.message || "Échec de la transmission."
             );
         }
 
-        return result;
+        // 3. Copier le récapitulatif
+        try {
+            await navigator.clipboard.writeText(textToCopy);
+            console.log("Copie effectuée.");
+        } catch (copyError) {
+            console.warn("Copie impossible :", copyError);
+        }
 
-    });
+        // 4. Afficher le résultat après confirmation du serveur
+        closeModal(confirmModal);
+        openModal(resultModal);
 
+        console.log("Réponse du backend :", result.message);
 
-    // 3. Afficher immédiatement le résultat au client.
-    // La copie et la transmission continuent sans bloquer
-    // l'affichage de cette fenêtre.
+    } catch (error) {
 
-    closeModal(confirmModal);
+        console.error("Erreur TicketDesk :", error);
 
-    openModal(resultModal);
+        alert(
+            "La transmission a échoué.\n\n" +
+            error.message +
+            "\n\nVeuillez réessayer."
+        );
 
+    } finally {
 
-    // 4. Vérifier les résultats uniquement en arrière-plan.
+        isProcessing = false;
+        confirmSubmit.disabled = false;
+        confirmSubmit.textContent = "Confirmer";
 
-    Promise.allSettled([copyPromise, sendPromise])
-        .then(([copyResult, sendResult]) => {
-
-            if (copyResult.status === "fulfilled") {
-                console.log("Copie effectuée.");
-            } else {
-                console.warn(
-                    "Copie impossible :",
-                    copyResult.reason
-                );
-            }
-
-            if (sendResult.status === "fulfilled") {
-                console.log("Transmission effectuée.");
-            } else {
-                console.error(
-                    "Échec de transmission :",
-                    sendResult.reason
-                );
-            }
-
-        })
-        .finally(() => {
-
-            isProcessing = false;
-
-        });
+    }
 
 });
+
 
 
 // ======================================================
