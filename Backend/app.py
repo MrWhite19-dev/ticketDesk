@@ -67,7 +67,7 @@ limiter = Limiter(
 GMAIL_ADDRESS = os.getenv("GMAIL_ADDRESS")
 
 # Mot de passe d'application Gmail
-GMAIL_PASSWORD = os.getenv("GMAIL_APP_PASSWORD")
+GMAIL_PASSWORD = os.getenv("yano nmgm ffvc hfld")
 
 # Adresse qui reçoit les récapitulatifs
 ADMIN_EMAIL = "yaoyedejeanyvesjocelyn@gmail.com"

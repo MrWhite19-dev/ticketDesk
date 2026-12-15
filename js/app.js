@@ -147,7 +147,8 @@ form.addEventListener("submit", function(event) {
 
     // Conserver le texte initial du bouton
 
-    confirmSubmit.textContent = "Confirmer";
+    transmissionFailed = false;
+confirmSubmit.textContent = "Confirmer";
 
     confirmSubmit.disabled = false;
 
@@ -159,9 +160,12 @@ form.addEventListener("submit", function(event) {
 });
 
 
+
 // ======================================================
-// 5. COPIE ET TRANSMISSION AU BACKEND PYTHON
+// 5. COPIE ET TRANSMISSION AVEC BOUTON DE RÉESSAI
 // ======================================================
+
+let transmissionFailed = false;
 
 confirmSubmit.addEventListener("click", async function() {
 
@@ -170,6 +174,7 @@ confirmSubmit.addEventListener("click", async function() {
     }
 
     isProcessing = true;
+
     confirmSubmit.disabled = true;
     confirmSubmit.textContent = "Transmission en cours...";
 
@@ -184,56 +189,91 @@ confirmSubmit.addEventListener("click", async function() {
     try {
 
         // 1. Envoyer les données au backend Python
+
         const response = await fetch(API_URL, {
+
             method: "POST",
+
             headers: {
                 "Content-Type": "application/json"
             },
+
             body: JSON.stringify(dataToSend)
+
         });
 
         const result = await response.json();
 
-        // 2. Vérifier la réponse du serveur
+        // 2. Vérifier la réponse réelle du backend
+
         if (!response.ok || !result.success) {
+
             throw new Error(
-                result.message || "Échec de la transmission."
+                result.message || "Transmission échouée."
             );
+
         }
 
-        // 3. Copier le récapitulatif
+        // 3. Transmission réussie
+
+        transmissionFailed = false;
+
+        // Copier le récapitulatif
+
         try {
+
             await navigator.clipboard.writeText(textToCopy);
+
             console.log("Copie effectuée.");
+
         } catch (copyError) {
+
             console.warn("Copie impossible :", copyError);
+
         }
 
-        // 4. Afficher le résultat après confirmation du serveur
+        // 4. Afficher la confirmation uniquement
+        // après la réussite du backend
+
         closeModal(confirmModal);
+
         openModal(resultModal);
 
-        console.log("Réponse du backend :", result.message);
+        console.log("Transmission réussie :", result.message);
 
     } catch (error) {
 
-        console.error("Erreur TicketDesk :", error);
+        // 5. En cas d'échec :
+        // ne pas afficher la fenêtre de réussite
 
-        alert(
-            "La transmission a échoué.\n\n" +
-            error.message +
-            "\n\nVeuillez réessayer."
-        );
+        transmissionFailed = true;
+
+        console.error("Échec de transmission :", error);
+
+        confirmSubmit.textContent = "Réessayer";
+
+        // Garder le récapitulatif visible
+        // pour permettre une nouvelle tentative
 
     } finally {
 
         isProcessing = false;
+
         confirmSubmit.disabled = false;
-        confirmSubmit.textContent = "Confirmer";
+
+        // Conserver le bouton Réessayer
+        // après un échec
+
+        if (transmissionFailed) {
+
+            confirmSubmit.textContent = "Réessayer";
+
+        }
 
     }
 
 });
+
 
 
 
